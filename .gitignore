@@ -26,3 +26,6 @@ Thumbs.db
 
 # LaTeX bibliography intermediate (rebuilt by bibtex)
 *.bbl
+dist/
+build/
+*.egg-info/

@@ -1,13 +1,27 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rcs"
+name = "rank-confidence-sequences"
 version = "0.1.0"
 description = "Rank confidence sequences: anytime-valid rank sets, top-k sets and tiers for leaderboards"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
+keywords = ["anytime-valid inference", "confidence sequences", "leaderboards", "model ranking", "LLM evaluation", "e-values"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+rcs = "rcs.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]

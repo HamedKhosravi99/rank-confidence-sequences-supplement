@@ -1,6 +1,8 @@
 # Rank Confidence Sequences: Anytime-Valid Leaderboards
 
-Reference implementation, experiment drivers and result files for the paper.
+Reference implementation, experiment drivers and result files for the paper. The package in `code/`
+also installs an `rcs` command, and `code/notebooks/quickstart.ipynb` is a quick-start notebook.
+See `code/README.md` for usage. Released under the MIT License.
 
 The method is in `code/rcs/`. Every number, table and figure in the paper is produced by a driver
 in `code/experiments/` and stored as JSON under `results/`. The table below maps each one.
