@@ -8,6 +8,7 @@ from .certify import (
     has_cycle,
     transitive_closure,
 )
+from .fast import FastExactCertifier
 from .report import Report, false_dominances, rank_intervals, rank_of, tiers, top_k_status
 from .sequence import RankConfidenceSequence
 from .weak_orders import order_ranks, true_pair_masks, weak_order_of, weak_orders
@@ -17,6 +18,7 @@ __all__ = [
     "BonferroniCertifier",
     "ExactCertifier",
     "ExactILPCertifier",
+    "FastExactCertifier",
     "PairwiseWealth",
     "RankConfidenceSequence",
     "Report",

@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from .certify import BonferroniCertifier, ExactCertifier, ExactILPCertifier, ShortcutCertifier
+from .fast import FastExactCertifier
 from .report import Report, rank_intervals, tiers
 from .weak_orders import MAX_MODELS_EXACT
 from .wealth import DEFAULT_BET_CAP, DEFAULT_DELTA, DEFAULT_LAMBDA, PairwiseWealth
@@ -12,6 +13,7 @@ from .wealth import DEFAULT_BET_CAP, DEFAULT_DELTA, DEFAULT_LAMBDA, PairwiseWeal
 _CERTIFIERS = {
     "exact": ExactCertifier,
     "ilp": ExactILPCertifier,
+    "fast-ilp": FastExactCertifier,
     "shortcut": ShortcutCertifier,
     "bonferroni": BonferroniCertifier,
 }
@@ -34,7 +36,9 @@ class RankConfidenceSequence:
         only; validity holds for every choice.
     method :
         ``"exact"`` (enumeration, at most 8 models), ``"ilp"`` (the same set for any number of
-        models, by integer programming), ``"shortcut"``, ``"bonferroni"``, or ``"auto"``
+        models, by integer programming),
+        ``"fast-ilp"`` (integer screening and checked witnesses before the same ILP fallback),
+        ``"shortcut"``, ``"bonferroni"``, or ``"auto"``
         (enumeration up to 8 models, otherwise the integer program).
     """
 

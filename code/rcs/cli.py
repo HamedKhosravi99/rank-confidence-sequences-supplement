@@ -27,7 +27,7 @@ from .report import top_k_status
 from .sequence import RankConfidenceSequence
 from .weak_orders import MAX_MODELS_EXACT
 
-METHODS = ("auto", "exact", "shortcut", "bonferroni", "ilp")
+METHODS = ("auto", "exact", "shortcut", "bonferroni", "ilp", "fast-ilp")
 
 
 @dataclass
@@ -153,7 +153,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--keep-order", action="store_true", help="use the items in the order given instead of a random order")
     p.add_argument("--no-stop", action="store_true", help="evaluate every model on every item")
     p.add_argument("--method", choices=METHODS, default="auto",
-                   help="certification: exact test up to 7 models, transitivity pooling beyond (auto); ilp is exact for any size")
+                   help="certification: exact test up to 7 models, transitivity pooling beyond (auto); ilp and fast-ilp target the exact set for any size")
     p.add_argument("--sheet", help="Excel sheet to read (default: the first that holds scores)")
     p.add_argument("--transpose", action="store_true", help="the table has models as rows and items as columns")
     p.add_argument("--metric", help="metric to use from evaluation logs (default: the most widely available)")
