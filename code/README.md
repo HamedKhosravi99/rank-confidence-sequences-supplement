@@ -38,6 +38,18 @@ print(rep.lower, rep.upper, rep.tier)
 `population_size=N` ranks the models on exactly these N items, which must then be fed in a uniformly random order
 drawn before the evaluation. Leave it out to treat the items as a sample from a larger pool.
 
+## Optional exact solver
+
+Pass `method="fast-ilp"` to `RankConfidenceSequence` or add `--method fast-ilp` to the CLI.
+This screens entire sets of comparisons, checks candidate weak orders at every requested look
+and delegates remaining queries to the existing integer program. It targets the same uniform
+comparisons as `ilp`. The `auto` rules and all defaults are unchanged.
+
+As with `ilp`, numerical boundary cases can be left uncertified. Inspect
+`seq.certifier.uncertain` for these and `seq.certifier.n_fallback` for the cumulative count of
+queries sent to the fallback. If `rep.failed` is true, do not interpret the result as a ranking.
+The cost remains exponential in the worst case. See [FILTER.md](FILTER.md) for scope and proofs.
+
 ## Command line
 
 The `rcs` command prints a certified leaderboard from a table of every model's score on each item (CSV, TSV,
